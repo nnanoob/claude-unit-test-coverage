@@ -20,7 +20,7 @@ Read `coverage-config.json` from the project root. Extract:
 - `project.rootDir` — working directory for all agents
 - `project.targetThreshold` — coverage percentage goal
 - `project.name` — project identifier
-- `pipeline[]` — ordered list of agents with `enabled` flags and per-agent `parameter`
+- `pipeline[]` — ordered list of agents with `enabled` flags, per-agent `parameter`, and optional `numInstances`
 - `artifacts.dir` — the artifacts directory path (default: `.artifacts`)
 
 If `coverage-config.json` does not exist, halt immediately and instruct the user to create it. Show this example:
@@ -137,9 +137,10 @@ Read and use the coverage analysis at: `<artifacts.dir>/coverage-analysis.json`
 
 Your task:
 1. Read the coverage analysis artifact above.
-2. Generate concrete test cases (with code) for the highest-priority uncovered items.
-3. Write the generated tests to their appropriate test files in the project.
-4. Write a summary artifact to: `<artifacts.dir>/generated-tests.json`
+2. For each file in the analysis, check the `skipTestGeneration` flag. If `true`, skip that file entirely — it already meets the coverage threshold.
+3. Generate concrete test cases (with code) for the highest-priority uncovered items in files where `skipTestGeneration` is `false`.
+4. Write the generated tests to their appropriate test files in the project.
+5. Write a summary artifact to: `<artifacts.dir>/generated-tests.json`
    The artifact must follow this structure:
    {
      "generatedAt": "<ISO timestamp>",
@@ -153,7 +154,7 @@ Your task:
      ],
      "totalEstimatedGain": <number>
    }
-5. Do NOT ask the user any questions. Make reasonable assumptions and proceed.
+6. Do NOT ask the user any questions. Make reasonable assumptions and proceed.
 ```
 
 ### `unit-test-thor`

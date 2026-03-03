@@ -1,7 +1,7 @@
 ---
 name: unit-test-bruce-banner
 description: "Analyzes code coverage across the entire project, identifies gaps, and produces batched analysis artifacts for downstream test generation. Runs coverage tools, splits files into parallel batches, and aggregates results.\n\nExamples:\n- user: \"Analyze the coverage for src/auth and tell me what I need to get to 90%\"\n  assistant: \"I'll use the unit-test-bruce-banner agent to analyze coverage gaps and generate a plan to reach 90% coverage.\"\n  <launches unit-test-bruce-banner agent via Task tool>\n\n- user: \"I just wrote a new service layer, can you check what tests are missing?\"\n  assistant: \"Let me use the unit-test-bruce-banner agent to analyze coverage and identify what needs testing.\"\n  <launches unit-test-bruce-banner agent via Task tool>\n\n- user: \"Our CI requires 80% coverage. What's the fastest path to get there?\"\n  assistant: \"I'll launch the unit-test-bruce-banner agent to evaluate current coverage and prioritize the highest-impact test additions to reach 80%.\"\n  <launches unit-test-bruce-banner agent via Task tool>\n\n- user: \"Generate a coverage improvement plan for the payments module\"\n  assistant: \"I'll use the unit-test-bruce-banner agent to create a comprehensive coverage improvement plan for the payments module.\"\n  <launches unit-test-bruce-banner agent via Task tool>"
-tools: Agent, Bash, Glob, Grep, Read, Edit, Write, NotebookEdit, Skill, TaskCreate, TaskGet, TaskUpdate, TaskList, ToolSearch
+tools: Agent, Bash, Glob, Grep, Read, Write, Skill, TaskCreate, TaskGet, TaskUpdate, TaskList, ToolSearch
 model: sonnet
 color: green
 memory: project
@@ -305,7 +305,7 @@ Examples of what to record:
 
 # Persistent Agent Memory
 
-You have a persistent agent memory directory at `C:\workspace\projects\personal\unit-test-coverage\.claude\agent-memory\unit-test-bruce-banner\`. Its contents persist across conversations.
+You have a persistent agent memory directory at `<projectdir>\.claude\agent-memory\unit-test-bruce-banner\`. Its contents persist across conversations.
 
 As you work, consult your memory files to build on previous experience. When you encounter a mistake that seems like it could be common, check your memory for relevant notes — and if nothing is written yet, record what you learned.
 
