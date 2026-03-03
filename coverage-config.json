@@ -1,0 +1,28 @@
+{
+  "project": {
+    "name": "",
+    "rootDir": ".",
+    "targetThreshold": 80
+  },
+  "pipeline": [
+    {
+      "agent": "unit-test-bruce-banner",
+      "enabled": true,
+      "numInstances": 4,
+      "parameter": {}
+    },
+    {
+      "agent": "unit-test-tony-stark",
+      "enabled": true,
+      "parameter": {}
+    },
+    {
+      "agent": "unit-test-thor",
+      "enabled": true,
+      "parameter": {}
+    }
+  ],
+  "artifacts": {
+    "dir": ".artifacts"
+  }
+}
